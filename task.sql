@@ -1,0 +1,58 @@
+CREATE DATABASE naijamart_db;
+CHARACTER SET utf8mb4;
+
+USE naijamart_db;
+
+CREATE TABLE products (
+	id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    description TEXT,
+    category VARCHAR(100) NOT NULL,
+    price DECIMAL(10,2) NOT NULL,
+    quantity INT DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    );
+INSERT INTO products (name, description, category, price, quantity)
+VALUES ("HP ELITEBOOK 840 G1", "NOTHING", "ELECTRONICS", 140000, 5),
+		("HP ELITEBOOK 840 G","LAPTOP COMPUTERS", "ELECTRONICS", 200000, 7),
+        ("WATERMELON_JUICE", "A FRUIT JUICE MADR FROM WATERMELON","BEVERAGES", 7500, 10),
+        ("RICE", "A TYPICAL NIGERIAN FOOD", "FOOD", 55000, 7),
+        ("PLANTAIN CHIPS", "MADE FROM UNRIPE PLANTAIN", "SNACKS", 45000, 24),
+        ("RECHARGEABLE LANTERN", "BINATONE PRODUCTS", "ELECTRONICS", 10000, 15),
+        ("MOPPING STICK", "MOPS MADE OF STEEL RODS", "HOUSEHOLD ITEMS", 3500, 12),
+        ("YAM FLOUR", "LACALLY MADE FLOUR FROM SAKI IN 25KG BAGS", "FOOD", 23000, 23),
+        ("DIGITAL WALL CLOCK", "MODERN WALL CLOCK FOR NEW AGES", "HOUSEHOLD ITEM", 12000, 8),
+        ("SEMOVITA", "PRODUCT FROM HONEYWELL", "FOOD", 5500, 34);
+        
+SELECT * FROM products;
+
+SELECT name, price, quantity FROM products;
+
+SELECT * FROM products WHERE category = "ELECTRONICS";
+
+SELECT * FROM products WHERE PRICE > 5000;
+
+SELECT * FROM products WHERE quantity < 10;
+
+SELECT * FROM products ORDER BY name ASC;
+
+SELECT * FROM products ORDER BY price DESC;
+
+SELECT * FROM products ORDER BY price ASC limit 5;
+
+SELECT * FROM products ORDER BY quantity DESC LIMIT 3;
+
+SELECT * FROM products WHERE id = 3;
+UPDATE products SET price = 8000 WHERE id = 3;
+
+SELECT * FROM products WHERE id = 10;
+UPDATE products SET quantity = 45
+where id = 10;
+
+SELECT * FROM products WHERE id = 6;
+UPDATE products SET category = "HOUSEHOLD ITEM" WHERE id = 6;
+
+SELECT * FROM products WHERE id = 9;
+DELETE FROM products WHERE id = 9;
+
+SELECT * FROM products
